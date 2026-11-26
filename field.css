@@ -1,0 +1,91 @@
+/* ===== من الميدان: معرض الصور ===== */
+.field{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(900px 420px at 85% -10%,rgba(231,177,58,.22),transparent 60%),
+  radial-gradient(700px 380px at 0% 110%,rgba(13,148,71,.45),transparent 60%),
+  linear-gradient(160deg,#04301b,#063d22 45%,#0a5a30)}
+.field::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+  background-image:radial-gradient(#fff 1px,transparent 1.4px);background-size:22px 22px}
+.field .wrap{position:relative}
+.field .head .eb{color:var(--gold-2)}
+.field .head h2{color:#fff}
+.field .head h2 em{font-style:normal;color:var(--gold-2);text-shadow:0 0 22px rgba(246,210,122,.55)}
+.field .head p{color:rgba(255,255,255,.82)}
+
+/* شريط متحرك */
+.ribbon{position:relative;margin:26px 0 30px;direction:ltr;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ribbon .track{display:flex;gap:14px;width:max-content;animation:fieldscroll 60s linear infinite}
+.ribbon:hover .track{animation-play-state:paused}
+.ribbon button{all:unset;cursor:pointer;flex:0 0 auto;width:210px;height:140px;border-radius:16px;overflow:hidden;
+  border:2px solid rgba(246,210,122,.55);box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 18px rgba(231,177,58,.18);
+  transition:transform .35s,box-shadow .35s}
+.ribbon button:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 16px 34px rgba(0,0,0,.4),0 0 30px rgba(246,210,122,.45)}
+.ribbon img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes fieldscroll{to{transform:translateX(-50%)}}
+
+/* تبويبات */
+.ftabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}
+.ftabs button{font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;color:#fff;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 16px;
+  transition:background .25s,color .25s,box-shadow .25s}
+.ftabs button b{display:inline-block;min-width:1.5em;margin-inline-start:6px;padding:0 6px;border-radius:999px;
+  background:rgba(255,255,255,.16);font-size:.8rem}
+.ftabs button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#3a2600;
+  border-color:transparent;box-shadow:0 0 22px rgba(246,210,122,.45)}
+.ftabs button[aria-pressed="true"] b{background:rgba(0,0,0,.12)}
+
+/* شبكة الصور */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.fcard{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;border-radius:18px;overflow:hidden;
+  aspect-ratio:4/3;background:#0b4a29;box-shadow:0 12px 30px rgba(0,0,0,.3);
+  border:1px solid rgba(255,255,255,.14);transition:transform .35s,box-shadow .35s;animation:fpop .5s both}
+.fcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+.fcard:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(0,0,0,.4),0 0 26px rgba(246,210,122,.35)}
+.fcard:hover img{transform:scale(1.08)}
+.fcard:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+.fcard figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;font-weight:700;font-size:.95rem;line-height:1.5;
+  background:linear-gradient(transparent,rgba(2,30,16,.92))}
+.fcard figcaption small{display:block;font-weight:600;font-size:.76rem;color:var(--gold-2);letter-spacing:.2px}
+.fcard[hidden]{display:none}
+@keyframes fpop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+
+.fcta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.fcta p{width:100%;text-align:center;margin:0 0 4px;color:rgba(255,255,255,.85)}
+
+/* صور بطاقات «لماذا هو؟» */
+.w.has-ph{padding-top:0}
+.w .w-ph{display:block;width:auto;max-width:none;justify-self:stretch;margin:0 -24px;height:200px;object-fit:cover;cursor:zoom-in;transition:filter .3s,transform .8s}
+.w .w-ph:hover{filter:brightness(1.07) saturate(1.12)}
+.w.has-ph .ic{position:relative;z-index:1;margin-top:-34px;border:3px solid #fff;box-shadow:0 8px 20px rgba(6,61,34,.18)}
+.w.has-ph::after{z-index:2}
+
+/* نافذة التكبير */
+.lb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:rgba(1,20,10,.94);backdrop-filter:blur(6px);padding:16px;animation:lbin .25s both}
+.lb[hidden]{display:none}
+.lb img{max-width:min(1100px,100%);max-height:78vh;border-radius:14px;box-shadow:0 0 0 2px rgba(246,210,122,.5),0 20px 60px rgba(0,0,0,.6)}
+.lb .cap{color:#fff;text-align:center;margin-top:14px;font-weight:700;max-width:700px}
+.lb .cap small{display:block;color:var(--gold-2);font-weight:600}
+.lb button{position:absolute;font:inherit;font-size:1.6rem;line-height:1;width:48px;height:48px;border-radius:50%;cursor:pointer;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.lb button:hover{background:rgba(246,210,122,.3)}
+.lb .x{top:14px;left:14px}
+.lb .nx{left:14px;top:50%;transform:translateY(-50%)}
+.lb .pv{right:14px;top:50%;transform:translateY(-50%)}
+@keyframes lbin{from{opacity:0}}
+
+@media (max-width:600px){
+  .ribbon button{width:160px;height:110px}
+  .ftabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-inline:-16px;padding:4px 16px 8px;scrollbar-width:none}
+  .ftabs::-webkit-scrollbar{display:none}
+  .ftabs button{flex:0 0 auto;font-size:.85rem;padding:8px 13px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .fcard figcaption{font-size:.8rem;padding:22px 9px 8px}
+  .fcard figcaption small{font-size:.68rem}
+  .lb .nx,.lb .pv{top:auto;bottom:18px;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ribbon .track{animation:none}
+  .fcard,.lb{animation:none}
+}

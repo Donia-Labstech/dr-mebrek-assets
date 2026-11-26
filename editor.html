@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>تحرير محتوى الموقع</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root { --green: #0a7a3b; --red: #d21f3c; --blue: #1747b3; --bg: #eef4f8; --line: #d7e2ea; --muted: #556672; --ink: #12222b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Tajawal', Tahoma, sans-serif; font-size: 16px; line-height: 1.7; }
+h1, h2, h3 { font-family: 'Cairo', Tahoma, sans-serif; margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 120px; }
+.card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--line); }
+.card h2 { font-size: 20px; color: var(--green); margin-bottom: 12px; }
+label { display: block; font-weight: 700; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+input, textarea, select { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fafcfd; }
+textarea { min-height: 80px; resize: vertical; }
+.g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.fld { margin-bottom: 12px; }
+.item { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #fafcfd; }
+.item .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.btn { font: 800 15px 'Cairo', Tahoma, sans-serif; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; background: var(--green); color: #fff; }
+.btn.ghost { background: #fff; color: var(--green); box-shadow: inset 0 0 0 2px var(--green); }
+.btn.red { background: #fff; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); padding: 6px 12px; font-size: 13px; }
+.btn.blue { background: var(--blue); }
+.dock { position: fixed; inset: auto 0 0 0; background: #fff; border-top: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; z-index: 10; }
+.hint { font-size: 13px; color: var(--muted); }
+.intro { background: var(--green); color: #fff; border: 0; }
+.intro h1 { font-size: 24px; } .intro p { opacity: .9; margin: 6px 0 0; }
+.toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; z-index: 20; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card intro">
+    <h1>تحرير محتوى الموقع</h1>
+    <p>عدّل الحقول، ثم اضغط «تحميل content.js» وأرسل الملف لمن يدير الموقع لنشره. التعديلات تُحفظ في هذا المتصفح حتى تحمّلها، ولا تظهر للزوار قبل النشر.</p>
+  </div>
+
+  <div class="card">
+    <h2>مرحلة الموقع</h2>
+    <div class="g2">
+      <div class="fld"><label for="phase">المرحلة</label>
+        <select id="phase"><option value="auto">تلقائي حسب التاريخ (مُوصى به)</option><option value="campaign">الحملة الانتخابية</option><option value="elected">ما بعد الفوز: بوابة المنتخب</option><option value="thanks">ما بعد الاقتراع: رسالة شكر</option></select></div>
+      <div class="fld"><label for="result">النتيجة الرسمية</label>
+        <select id="result"><option value="">لم تُعلن بعد</option><option value="elected">فاز بمقعد</option><option value="not_elected">لم يفز</option></select></div>
+    </div>
+    <p class="hint">في الوضع التلقائي: الحملة حتى بداية الصمت الانتخابي، ثم الصمت حتى نهاية يوم الاقتراع، ثم «بوابة المنتخب» إذا اخترت «فاز بمقعد»، وإلا رسالة الشكر.</p>
+  </div>
+
+  <div class="card">
+    <h2>الهوية</h2>
+    <div class="g2">
+      <div class="fld"><label for="title">اللقب</label><input id="title"></div>
+      <div class="fld"><label for="name">الاسم</label><input id="name"></div>
+      <div class="fld"><label for="listNumber">رقم القائمة</label><input id="listNumber"></div>
+      <div class="fld"><label for="candidateNumber">رقم المترشح</label><input id="candidateNumber"></div>
+      <div class="fld"><label for="party">الحزب</label><input id="party"></div>
+      <div class="fld"><label for="wilaya">الولاية</label><input id="wilaya"></div>
+    </div>
+    <div class="fld"><label for="headline">الصفة الرئيسية</label><input id="headline"></div>
+    <div class="g2">
+      <div class="fld"><label for="slogan">الشعار</label><input id="slogan"></div>
+      <div class="fld"><label for="tagline">العبارة الفرعية</label><input id="tagline"></div>
+    </div>
+    <div class="fld"><label for="about">نبذة شخصية (اختياري)</label><textarea id="about"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h2>الحسابات والتواصل</h2>
+    <div class="g2">
+      <div class="fld"><label for="s-facebook">رابط فيسبوك</label><input id="s-facebook" dir="ltr" placeholder="https://facebook.com/..."></div>
+      <div class="fld"><label for="s-instagram">رابط إنستغرام</label><input id="s-instagram" dir="ltr"></div>
+      <div class="fld"><label for="s-tiktok">رابط تيك توك</label><input id="s-tiktok" dir="ltr"></div>
+      <div class="fld"><label for="s-youtube">رابط يوتيوب</label><input id="s-youtube" dir="ltr"></div>
+      <div class="fld"><label for="whatsapp">واتساب (213 ثم الرقم بدون 0)</label><input id="whatsapp" dir="ltr" placeholder="213661234567"></div>
+      <div class="fld"><label for="phone">الهاتف (يظهر في الموقع)</label><input id="phone" dir="ltr"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>البرنامج الانتخابي</h2>
+    <div id="program"></div>
+    <button class="btn ghost" type="button" id="add-axis">+ إضافة محور</button>
+  </div>
+
+  <div class="card">
+    <h2>برنامج الحملة (التجمعات واللقاءات)</h2>
+    <div id="events"></div>
+    <button class="btn ghost" type="button" id="add-event">+ إضافة موعد</button>
+  </div>
+
+  <div class="card">
+    <h2>الصور والفيديو</h2>
+    <div class="fld"><label for="gallery">روابط الصور (كل رابط في سطر)</label><textarea id="gallery" dir="ltr"></textarea></div>
+    <div class="fld"><label for="videos">روابط فيديوهات يوتيوب (كل رابط في سطر)</label><textarea id="videos" dir="ltr"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h2>رسائل ما بعد الاقتراع</h2>
+    <div class="fld"><label for="electedMessage">رسالة الفوز</label><textarea id="electedMessage"></textarea></div>
+    <div class="fld"><label for="thanksMessage">رسالة الشكر</label><textarea id="thanksMessage"></textarea></div>
+  </div>
+</div>
+
+<div class="dock">
+  <button class="btn" type="button" id="download">تحميل content.js</button>
+  <button class="btn blue" type="button" id="copy">نسخ المحتوى</button>
+  <button class="btn ghost" type="button" id="reset">التراجع عن تعديلاتي</button>
+  <a class="btn ghost" href="/" target="_blank" rel="noopener" style="text-decoration:none">فتح الموقع</a>
+</div>
+
+<script src="/content.js"></script>
+<script>
+(function () {
+  var KEY = 'mebrek-editor-draft';
+  var original = JSON.parse(JSON.stringify(window.SITE || {}));
+  var S;
+  try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { S = null; }
+  if (!S) S = JSON.parse(JSON.stringify(original));
+  S.program = S.program || []; S.events = S.events || []; S.socials = S.socials || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var FIELDS = ['phase', 'result', 'title', 'name', 'listNumber', 'candidateNumber', 'party', 'wilaya', 'headline', 'slogan', 'tagline', 'about', 'whatsapp', 'phone', 'electedMessage', 'thanksMessage'];
+  var SOC = ['facebook', 'instagram', 'tiktok', 'youtube'];
+
+  function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  FIELDS.forEach(function (k) { var e = $(k); e.value = S[k] || (k === 'phase' ? 'auto' : ''); e.addEventListener('input', function () { S[k] = k === 'whatsapp' ? e.value.replace(/\D/g, '') : e.value; save(); }); });
+  SOC.forEach(function (k) { var e = $('s-' + k); e.value = S.socials[k] || ''; e.addEventListener('input', function () { S.socials[k] = e.value.trim(); save(); }); });
+  ['gallery', 'videos'].forEach(function (k) { var e = $(k); e.value = (S[k] || []).join('\n'); e.addEventListener('input', function () { S[k] = e.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); save(); }); });
+
+  function field(label, value, onInput, opts) {
+    opts = opts || {};
+    var w = document.createElement('div'); w.className = 'fld';
+    var l = document.createElement('label'); l.textContent = label;
+    var i;
+    if (opts.options) { i = document.createElement('select'); opts.options.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; i.appendChild(op); }); }
+    else i = document.createElement(opts.area ? 'textarea' : 'input');
+    if (opts.type) i.type = opts.type;
+    i.value = value || '';
+    i.addEventListener('input', function () { onInput(i.value); save(); });
+    var id = 'f' + Math.random().toString(36).slice(2, 8); i.id = id; l.htmlFor = id;
+    w.append(l, i); return w;
+  }
+  function itemBox(title, onRemove) {
+    var b = document.createElement('div'); b.className = 'item';
+    var bar = document.createElement('div'); bar.className = 'bar';
+    var h = document.createElement('h3'); h.textContent = title; h.style.fontSize = '16px';
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'btn red'; r.textContent = 'حذف';
+    var armed = false;
+    r.addEventListener('click', function () { if (!armed) { armed = true; r.textContent = 'تأكيد الحذف'; setTimeout(function () { armed = false; r.textContent = 'حذف'; }, 3000); return; } onRemove(); });
+    bar.append(h, r); b.appendChild(bar); return b;
+  }
+
+  function renderProgram() {
+    var root = $('program'); root.innerHTML = '';
+    S.program.forEach(function (a, i) {
+      var b = itemBox('المحور ' + (i + 1), function () { S.program.splice(i, 1); save(); renderProgram(); });
+      var g = document.createElement('div'); g.className = 'g2';
+      g.append(
+        field('أيقونة (إيموجي)', a.icon, function (v) { a.icon = v; }),
+        field('عنوان المحور', a.title, function (v) { a.title = v; }),
+        field('الحالة (تظهر بعد الفوز)', a.status || 'planned', function (v) { a.status = v; }, { options: [['planned', 'مُبرمج'], ['progress', 'قيد الإنجاز'], ['done', 'تم الإنجاز']] })
+      );
+      b.append(g,
+        field('ملخص', a.summary, function (v) { a.summary = v; }, { area: true }),
+        field('الإجراءات (كل إجراء في سطر)', (a.points || []).join('\n'), function (v) { a.points = v.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }, { area: true }));
+      root.appendChild(b);
+    });
+  }
+  function renderEvents() {
+    var root = $('events'); root.innerHTML = '';
+    S.events.forEach(function (e, i) {
+      var b = itemBox('الموعد ' + (i + 1), function () { S.events.splice(i, 1); save(); renderEvents(); });
+      var g = document.createElement('div'); g.className = 'g2';
+      g.append(
+        field('العنوان', e.title, function (v) { e.title = v; }),
+        field('التاريخ', e.date, function (v) { e.date = v; }, { type: 'date' }),
+        field('الساعة', e.time, function (v) { e.time = v; }, { type: 'time' }),
+        field('المكان (البلدية، القاعة…)', e.place, function (v) { e.place = v; }),
+        field('رابط الخريطة (اختياري)', e.mapUrl, function (v) { e.mapUrl = v.trim(); })
+      );
+      b.append(g, field('ملاحظة (اختياري)', e.note, function (v) { e.note = v; }));
+      root.appendChild(b);
+    });
+  }
+  $('add-axis').addEventListener('click', function () { S.program.push({ icon: '📌', title: '', summary: '', points: [], status: 'planned' }); save(); renderProgram(); });
+  $('add-event').addEventListener('click', function () { S.events.push({ title: '', date: '2026-11-15', time: '16:00', place: '' }); save(); renderEvents(); });
+  renderProgram(); renderEvents();
+
+  function output() {
+    var clean = JSON.parse(JSON.stringify(S));
+    clean.program = clean.program.filter(function (a) { return a.title; });
+    clean.events = clean.events.filter(function (e) { return e.title && e.date; });
+    return '/* محتوى موقع ' + (clean.title || '') + ' ' + (clean.name || '') + ' — أُنشئ من صفحة التحرير بتاريخ ' + new Date().toISOString().slice(0, 10) + ' */\nwindow.SITE = ' + JSON.stringify(clean, null, 2) + ';\n';
+  }
+  $('download').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([output()], { type: 'text/javascript;charset=utf-8' }));
+    a.download = 'content.js'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast('تم تحميل content.js');
+  });
+  $('copy').addEventListener('click', function () {
+    navigator.clipboard.writeText(output()).then(function () { toast('نُسخ المحتوى'); }, function () { toast('تعذر النسخ، استعمل التحميل'); });
+  });
+  var resetArmed = false;
+  $('reset').addEventListener('click', function () {
+    if (!resetArmed) { resetArmed = true; $('reset').textContent = 'اضغط مرة أخرى للتأكيد'; setTimeout(function () { resetArmed = false; $('reset').textContent = 'التراجع عن تعديلاتي'; }, 3000); return; }
+    try { localStorage.removeItem(KEY); } catch (e) {} location.reload();
+  });
+})();
+</script>
+</body>
+</html>
